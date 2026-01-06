@@ -1,0 +1,12 @@
+.venv/
+build/
+artifacts/
+*.so
+__pycache__/
+*.pyc
+*.csv
+*.nsys-rep
+*.qdrep
+*.sqlite
+*.ncu-rep
+.pytest_cache/
