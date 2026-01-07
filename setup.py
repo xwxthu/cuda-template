@@ -29,16 +29,14 @@ setup(
             # 如需额外编译参数，可在这里加 extra_compile_args
             # extra_compile_args={"cxx": ["-O3"], "nvcc": ["-O3"]},
         ),
-        # 算子 2: (示例) 假设你添加了一个 vector_add 算子
-        # 编译后生成: vector_add.cpython-xxx.so
-        # 使用方法: import vector_add
-        # CUDAExtension(
-        #     name="vector_add",
-        #     sources=[
-        #         "ops/vector_add/add.cpp",
-        #         "ops/vector_add/add.cu",
-        #     ],
-        # ),
+        CUDAExtension(
+            name="rmsnorm_naive",
+            sources=[
+                "ops/rmsnorm_naive/rmsnorm.cpp",
+                "ops/rmsnorm_naive/rmsnorm_cuda.cu",
+            ],
+        ),
+        
     ],
     # 告诉 setuptools 用 PyTorch 提供的 build_ext（会自动处理 include/lib 路径、nvcc 等）
     cmdclass={"build_ext": BuildExtension},
