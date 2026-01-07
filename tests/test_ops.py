@@ -50,8 +50,11 @@ def test_contiguous_constraint(spec):
     
     # Make a non-contiguous version if possible (needs >1 dim)
     if x.ndim > 1:
-        x_nc = x.t()
+        # Create a non-contiguous tensor that keeps the same shape
+        # e.g. for (M, H), we transpose a (H, M) tensor
+        x_nc = x.detach().clone().transpose(-1, -2).contiguous().transpose(-1, -2)
         assert not x_nc.is_contiguous()
+        assert x_nc.shape == x.shape
         new_inputs = (x_nc,) + inputs[1:]
         
         with pytest.raises(RuntimeError, match="contiguous"):
